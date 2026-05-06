@@ -1,0 +1,124 @@
+<div class="admin-layout">
+  <header class="admin-header">
+    <div class="header-content">
+      <h1>📊 Panel de Tutores</h1>
+      <p>¡Hola {{tutorName}}! Monitorea el progreso de tus estudiantes.</p>
+    </div>
+    <button class="btn-logout" (click)="logout()">Cerrar sesión</button>
+  </header>
+
+  @if(isLoading) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando estudiantes...</p>
+    </div>
+  } @else if(errorMessage) {
+    <div class="error-banner">
+      {{ errorMessage }}
+    </div>
+  } @else {
+    <div class="dashboard-content">
+      <!-- Lista de Estudiantes -->
+      <div class="students-section">
+        <h2>Tus Estudiantes</h2>
+        @if(students.length === 0) {
+          <div class="empty-state">
+            <p>Aún no tienes estudiantes registrados. 👶</p>
+            <p>Comparte tu código de invitación para que se registren.</p>
+          </div>
+        } @else {
+          <div class="students-list">
+            @for(student of students; track student.uid) {
+              <div class="student-card" 
+                   [class.active]="selectedStudent?.uid === student.uid"
+                   (click)="selectStudent(student)">
+                <div class="student-header">
+                  <h3>{{ student.username }}</h3>
+                  <span class="session-count">{{ student.sessionsCount }} sesiones</span>
+                </div>
+                <div class="student-stats">
+                  <p>⏱️ Tiempo: {{ formatTime(student.totalPlayTime) }}</p>
+                  <p>🎮 Mundos: {{ student.worldsCompleted.length }}/3</p>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Detalles del Estudiante -->
+      @if(selectedStudent) {
+        <div class="details-section">
+          <div class="details-header">
+            <h2>📈 Detalles de {{ selectedStudent.username }}</h2>
+            <button class="btn-close" (click)="clearSelection()">✕</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <h4>Tiempo Total</h4>
+              <p class="metric-value">{{ formatTime(selectedStudent.totalPlayTime) }}</p>
+            </div>
+            <div class="metric-card">
+              <h4>Sesiones</h4>
+              <p class="metric-value">{{ selectedStudent.sessionsCount }}</p>
+            </div>
+            <div class="metric-card">
+              <h4>Última Sesión</h4>
+              <p class="metric-value">{{ getLastSessionTime() }}</p>
+            </div>
+            <div class="metric-card">
+              <h4>Mundos Completados</h4>
+              <p class="metric-value">{{ selectedStudent.worldsCompleted.length }}/3</p>
+            </div>
+          </div>
+
+          <h3 class="worlds-title">Progreso por Mundo</h3>
+          <div class="worlds-grid">
+            @for(world of ['forest', 'ocean', 'space']; track world) {
+              <div class="world-card">
+                <h4>{{ world === 'forest' ? '🌲 Bosque' : world === 'ocean' ? '🌊 Océano' : '🚀 Universo' }}</h4>
+                
+                @if(selectedStudent.worldProgress[world]) {
+                  <div class="world-stats">
+                    <div class="stat-row">
+                      <span>Tasa de Acierto:</span>
+                      <strong>{{ getSuccessRate(world) }}%</strong>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" 
+                           [style.width.%]="getSuccessRate(world)"
+                           [style.background-color]="getProgressBarColor(getSuccessRate(world))">
+                      </div>
+                    </div>
+                    <div class="stat-row">
+                      <span>Intentos:</span>
+                      <strong>{{ getWorldAttempts(world) }}</strong>
+                    </div>
+                    <div class="stat-row">
+                      <span>Tiempo Promedio de Respuesta:</span>
+                      <strong>{{ selectedStudent.worldProgress[world].averageResponseTime?.toFixed(1) || 'N/A' }}s</strong>
+                    </div>
+                    <div class="stat-row">
+                      <span>Tiempo Total en este Mundo:</span>
+                      <strong>{{ formatTime(selectedStudent.worldProgress[world].totalTimeSpent || 0) }}</strong>
+                    </div>
+                  </div>
+                  @if(selectedStudent.worldProgress[world].completed) {
+                    <div class="badge-completed">✅ Completado</div>
+                  }
+                } @else {
+                  <p class="not-started">Aún no iniciado</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      } @else if(students.length > 0) {
+        <div class="empty-details">
+          <p>👆 Selecciona un estudiante para ver sus detalles</p>
+        </div>
+      }
+    </div>
+  }
+</div>

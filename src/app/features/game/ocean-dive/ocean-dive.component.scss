@@ -1,0 +1,121 @@
+.ocean-layout {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, #3b82f6 0%, #172554 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.h-layer {
+  position: absolute;
+  top: 2rem; left: 2rem; right: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 1000;
+  
+  .btn-back {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 800; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .scoreboard { color: white; font-size: 1.5rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.5);}
+  .btn-mute {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); padding: 10px 15px; border-radius: 12px; cursor: pointer; font-size: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.2s; color: white;
+    &:hover { transform: scale(1.1); }
+    &:active { transform: scale(0.95); }
+  }
+}
+
+.world-viewport {
+  flex: 1; position: relative; overflow: hidden; width: 100%;
+}
+
+.ocean-background {
+  position: absolute; top: 0; bottom: -5000px; left: 0; right: 0;
+  background: url('https://www.transparenttextures.com/patterns/cubes.png');
+  opacity: 0.1; 
+}
+
+.camera-container {
+  position: absolute; top: 0; width: 100%; height: 10000px;
+  transition: transform 0.8s ease-in-out;
+}
+
+.stage-section {
+  position: absolute; left: 50%; transform: translateX(-50%); width: 400px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem;
+}
+
+.equation-floating {
+  font-size: 4rem; color: white; font-weight: 900; opacity: 0.2; transition: opacity 0.4s;
+  margin-bottom: 0; text-shadow: 0 4px 15px rgba(255,255,255,0.4);
+  &.active { opacity: 1; animation: pulseFloat 2s infinite ease-in-out; }
+}
+
+.bubble-cluster {
+  display: flex; flex-direction: column; align-items: center; gap: 2rem;
+  transition: all 1s ease-out;
+  
+  &.passed {
+    animation: dissolveInWater 1.2s ease-out forwards;
+  }
+  
+  .sea-creature { 
+    font-size: 6rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.4)); 
+    animation: swimFloat 4s infinite ease-in-out alternate;
+    transition: transform 1s ease-in-out, opacity 1s;
+  }
+}
+
+.options-row {
+  display: flex; gap: 15px;
+  
+  .bubble-btn {
+    width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.15); color: white; font-size: 2rem; font-weight: 900;
+    display: flex; justify-content: center; align-items: center;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s;
+    &.interactive {
+      cursor: pointer; border-color: white; background: rgba(59, 130, 246, 0.6);
+      &:hover { transform: scale(1.15) translateY(-5px); background: rgba(59, 130, 246, 0.9); }
+    }
+  }
+}
+
+.hero-character {
+  position: absolute; left: 50%; margin-left: -50px; font-size: 7.5rem;
+  transition: top 0.8s ease-in-out; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.4)); z-index: 100;
+  
+  .snorkel {
+    position: absolute;
+    font-size: 5rem;
+    left: 34px;
+    top: 54px;
+    z-index: 2;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  &.swimming { animation: swimDown 0.8s ease-in-out; }
+  &.error { animation: shakeError 0.4s; }
+}
+
+@keyframes pulseFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes swimFloat { 0% { transform: translateX(-10px); } 100% { transform: translateX(10px); } }
+@keyframes swimDown { 0% { transform: scale(1); } 50% { transform: scale(0.8); } 100% { transform: scale(1); } }
+@keyframes shakeError { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@keyframes dissolveInWater { 
+  0% { 
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0px) brightness(1);
+  }
+  50% {
+    filter: blur(2px) brightness(0.95);
+  }
+  100% { 
+    transform: translateY(-120px) scale(0.3);
+    opacity: 0;
+    filter: blur(8px) brightness(0.5);
+  } 
+}

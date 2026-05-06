@@ -1,0 +1,73 @@
+<div class="jumper-layout animate-fade">
+  <header class="h-layer">
+    <button class="btn-back" (click)="goBack()">⬅️ Huir al Menú</button>
+    <div class="scoreboard">Escalera Espacial: {{ currentIndex + 1 }}/10</div>
+    <button class="btn-mute" (click)="toggleMute()">{{ isMuted ? '🔇' : '🔊' }}</button>
+  </header>
+
+  <div class="space-viewport">
+    <div class="sky-background"></div>
+    
+    <div class="camera-container" [style.transform]="'translateY(' + cameraOffset + 'px)'">
+      
+      <!-- Las plataformas están apiladas verticalmente -->
+      @for (q of questions; track q; let i = $index) {
+        
+        <div class="stage-level" [style.bottom.px]="150 + (i * 300)">
+          
+          <div class="equation-floating" [class.active]="i === currentIndex">
+            {{ q.factorA }} x {{ q.factorB }} = ?
+          </div>
+
+          <div class="platforms-row">
+            @for (opt of q.options; track opt; let optIdx = $index) {
+              <div class="asteroid-platform" 
+                   [class.interactive]="i === currentIndex"
+                   (click)="i === currentIndex ? jumpToPlatform(opt, optIdx) : null">
+                <span class="asteroid-num">{{ opt }}</span>
+              </div>
+            }
+          </div>
+
+        </div>
+
+      }
+
+      <!-- El Personaje que salta -->
+      <div class="hero-character" 
+           [style.bottom.px]="heroY" 
+           [style.left]="heroX + '%'"
+           [class.jumping]="characterState === 'jumping'"
+           [class.falling]="characterState === 'falling'"
+           [class.celebrating]="characterState === 'celebrating'">
+        🦊
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tip Overlay -->
+  @if (showTip && currentTip) {
+    <div class="tip-overlay" (click)="dismissTip()">
+      <div class="tip-card animate-pop" (click)="$event.stopPropagation()">
+        <div class="tip-emoji">{{ currentTip.emoji }}</div>
+        <h2 class="tip-title">{{ currentTip.title }}</h2>
+        <p class="tip-body">{{ currentTip.body }}</p>
+        <button class="tip-btn" (click)="dismissTip()">¡Entendido! 👍</button>
+      </div>
+    </div>
+  }
+
+  <!-- Completion Modal -->
+  @if (showCompletionModal) {
+    <div class="tip-overlay">
+      <div class="tip-card completion-card animate-pop">
+        <div class="tip-emoji">🚀🏆</div>
+        <h2 class="tip-title">¡Misión Espacial Completada!</h2>
+        <p class="tip-body">¡Eres un verdadero genio de las multiplicaciones! Has completado todos los mundos. ¡Ve a reclamar tu certificado! 🎓</p>
+        <button class="tip-btn completion-btn" (click)="navigateAfterCompletion()">¡Mi Certificado! 🎓</button>
+      </div>
+    </div>
+  }
+</div>
+

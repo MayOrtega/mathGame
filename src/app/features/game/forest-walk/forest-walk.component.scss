@@ -1,0 +1,289 @@
+.forest-layout {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, #d4f5e0 0%, #a7e8c0 30%, #6bcf8e 70%, #3aab64 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.h-layer {
+  position: absolute;
+  top: 2rem; left: 2rem; right: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 1000;
+  
+  .btn-back {
+    background: white; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 800; color: #166534; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .scoreboard { color: #14532d; font-size: 1.5rem; font-weight: 800; background: white; padding: 10px 25px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  .btn-mute {
+    background: white; border: none; padding: 10px 15px; border-radius: 12px; cursor: pointer; font-size: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.2s;
+    &:hover { transform: scale(1.1); }
+    &:active { transform: scale(0.95); }
+  }
+}
+
+.world-viewport {
+  flex: 1; position: relative; overflow: hidden; width: 100%;
+}
+
+/* ─── Fondo del bosque con múltiples capas ──────────────────────── */
+.forest-background {
+  position: absolute; top: 0; bottom: 0; left: 0; right: -5000px;
+  transition: background-position-x 0.8s ease;
+}
+
+// Funciones SCSS para generar SVGs de pinos con distintos colores
+// Pino lejano (silueta simple, 3 capas de copa)
+$pine-far-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 140'%3E%3Cpolygon points='40,5 70,50 10,50' fill='rgba(34,130,72,0.10)'/%3E%3Cpolygon points='40,25 75,80 5,80' fill='rgba(30,120,65,0.10)'/%3E%3Cpolygon points='40,50 78,110 2,110' fill='rgba(26,110,58,0.10)'/%3E%3Crect x='34' y='110' width='12' height='25' rx='2' fill='rgba(90,60,30,0.07)'/%3E%3C/svg%3E");
+$pine-far-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 140'%3E%3Cpolygon points='40,5 70,50 10,50' fill='rgba(40,145,82,0.09)'/%3E%3Cpolygon points='40,25 75,80 5,80' fill='rgba(36,135,75,0.09)'/%3E%3Cpolygon points='40,50 78,110 2,110' fill='rgba(32,125,68,0.09)'/%3E%3Crect x='34' y='110' width='12' height='25' rx='2' fill='rgba(90,60,30,0.06)'/%3E%3C/svg%3E");
+$pine-far-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 140'%3E%3Cpolygon points='40,5 70,50 10,50' fill='rgba(50,155,90,0.08)'/%3E%3Cpolygon points='40,25 75,80 5,80' fill='rgba(46,145,84,0.08)'/%3E%3Cpolygon points='40,50 78,110 2,110' fill='rgba(42,138,78,0.08)'/%3E%3Crect x='34' y='110' width='12' height='25' rx='2' fill='rgba(90,60,30,0.05)'/%3E%3C/svg%3E");
+
+// Pino medio (más detallado, más capas)
+$pine-mid-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 180'%3E%3Cpolygon points='50,0 75,40 25,40' fill='rgba(30,130,65,0.13)'/%3E%3Cpolygon points='50,18 80,65 20,65' fill='rgba(26,120,58,0.14)'/%3E%3Cpolygon points='50,40 85,100 15,100' fill='rgba(22,110,52,0.14)'/%3E%3Cpolygon points='50,65 90,140 10,140' fill='rgba(18,100,46,0.13)'/%3E%3Crect x='42' y='140' width='16' height='35' rx='3' fill='rgba(85,55,28,0.09)'/%3E%3C/svg%3E");
+$pine-mid-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 180'%3E%3Cpolygon points='50,0 75,40 25,40' fill='rgba(38,148,78,0.12)'/%3E%3Cpolygon points='50,18 80,65 20,65' fill='rgba(34,138,72,0.13)'/%3E%3Cpolygon points='50,40 85,100 15,100' fill='rgba(30,128,65,0.13)'/%3E%3Cpolygon points='50,65 90,140 10,140' fill='rgba(26,118,58,0.12)'/%3E%3Crect x='42' y='140' width='16' height='35' rx='3' fill='rgba(85,55,28,0.08)'/%3E%3C/svg%3E");
+$pine-mid-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 180'%3E%3Cpolygon points='50,0 75,40 25,40' fill='rgba(45,160,88,0.11)'/%3E%3Cpolygon points='50,18 80,65 20,65' fill='rgba(42,150,82,0.12)'/%3E%3Cpolygon points='50,40 85,100 15,100' fill='rgba(38,142,76,0.12)'/%3E%3Cpolygon points='50,65 90,140 10,140' fill='rgba(34,132,70,0.11)'/%3E%3Crect x='42' y='140' width='16' height='35' rx='3' fill='rgba(85,55,28,0.07)'/%3E%3C/svg%3E");
+
+/* Capa lejana — pinos pequeños y tenues al fondo */
+.forest-layout::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    #{$pine-far-1}, #{$pine-far-2}, #{$pine-far-3},
+    #{$pine-far-2}, #{$pine-far-1}, #{$pine-far-3},
+    #{$pine-far-3}, #{$pine-far-1}, #{$pine-far-2},
+    #{$pine-far-2}, #{$pine-far-3}, #{$pine-far-1};
+  background-size: 
+    55px 95px, 65px 110px, 50px 85px,
+    60px 100px, 48px 82px, 70px 115px,
+    52px 88px, 62px 105px, 45px 78px,
+    58px 96px, 68px 112px, 53px 90px;
+  background-position: 
+    30px calc(100% - 60px), 130px calc(100% - 55px), 260px calc(100% - 65px),
+    380px calc(100% - 58px), 510px calc(100% - 68px), 620px calc(100% - 52px),
+    770px calc(100% - 62px), 890px calc(100% - 56px), 1020px calc(100% - 70px),
+    1140px calc(100% - 54px), 1280px calc(100% - 64px), 1400px calc(100% - 59px);
+  background-repeat: no-repeat;
+}
+
+/* Capa media — pinos más grandes y cercanos */
+.forest-layout::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    #{$pine-mid-1}, #{$pine-mid-2}, #{$pine-mid-3},
+    #{$pine-mid-2}, #{$pine-mid-1}, #{$pine-mid-3},
+    #{$pine-mid-1}, #{$pine-mid-3};
+  background-size:
+    90px 160px, 100px 175px, 80px 145px,
+    95px 168px, 85px 150px, 105px 180px,
+    88px 155px, 98px 172px;
+  background-position:
+    70px calc(100% - 35px), 220px calc(100% - 42px), 400px calc(100% - 32px),
+    560px calc(100% - 45px), 730px calc(100% - 37px), 900px calc(100% - 48px),
+    1080px calc(100% - 38px), 1250px calc(100% - 44px);
+  background-repeat: no-repeat;
+}
+
+/* Suelo del bosque */
+.world-viewport::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg, 
+    rgba(34, 120, 60, 0.25) 0%, 
+    rgba(46, 140, 72, 0.15) 40%,
+    transparent 100%
+  );
+}
+
+/* Rayos de luz sutiles */
+.world-viewport::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: 
+    linear-gradient(165deg, rgba(255, 255, 200, 0.06) 0%, transparent 30%),
+    linear-gradient(150deg, transparent 40%, rgba(255, 255, 180, 0.04) 50%, transparent 60%),
+    linear-gradient(170deg, transparent 60%, rgba(255, 255, 200, 0.05) 70%, transparent 80%);
+}
+
+
+.camera-container {
+  position: absolute; bottom: 0; height: 100%; width: 10000px;
+  transition: transform 0.8s ease-in-out;
+  z-index: 5;
+}
+
+.stage-section {
+  position: absolute; bottom: 100px; height: 350px; width: 300px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+}
+
+.equation-floating {
+  font-size: 4rem; color: #14532d; font-weight: 900; opacity: 0.3; transition: opacity 0.4s;
+  margin-bottom: 2rem; text-shadow: 0 4px 15px rgba(255,255,255,0.4);
+  &.active { opacity: 1; animation: bounceFloat 2s infinite ease-in-out; }
+}
+
+.chest-box {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  .icon-chest { 
+    font-size: 6rem; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2)); margin-bottom: 1rem; 
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    &.opened {
+      animation: chestToTree 0.8s ease-out forwards;
+    }
+  }
+}
+
+/* ─── Cofre del tesoro estilizado ──────────────────────────────── */
+.treasure-chest {
+  width: 80px;
+  height: 72px;
+  position: relative;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+  animation: chestFloat 3s ease-in-out infinite;
+}
+
+.chest-lid {
+  width: 86px;
+  height: 28px;
+  background: linear-gradient(180deg, #d4a04a 0%, #b8860b 40%, #a0750a 100%);
+  border-radius: 14px 14px 0 0;
+  position: absolute;
+  top: 0;
+  left: -3px;
+  z-index: 2;
+  border: 2px solid #8b6914;
+  border-bottom: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px; left: 8px; right: 8px;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    border-radius: 3px;
+  }
+}
+
+.chest-body {
+  width: 80px;
+  height: 48px;
+  background: linear-gradient(180deg, #a0750a 0%, #8b6508 30%, #6b4e06 100%);
+  border-radius: 0 0 6px 6px;
+  position: absolute;
+  bottom: 0;
+  border: 2px solid #5a4205;
+  border-top: 2px solid #b8860b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #c49a3c, #dab550, #c49a3c);
+    border-bottom: 1px solid #8b6914;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #c49a3c, #dab550, #c49a3c);
+    border-top: 1px solid #8b6914;
+    border-radius: 0 0 4px 4px;
+  }
+}
+
+.chest-lock {
+  font-size: 1.2rem;
+  z-index: 3;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+@keyframes chestFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.scenery-tree {
+  position: absolute;
+  z-index: 50;
+  opacity: 0.15;
+  transform: scale(0.85);
+  transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: grayscale(70%) blur(2px);
+
+  &.visible {
+    opacity: 0.9;
+    transform: scale(1);
+    filter: grayscale(0%) blur(0px) drop-shadow(0 15px 25px rgba(34, 197, 94, 0.4));
+  }
+}
+
+.options-row {
+  display: flex; gap: 12px;
+  
+  .option-btn {
+    width: 65px; height: 65px; border-radius: 32px; border: 4px solid #4ade80;
+    background: white; color: #166534; font-size: 1.5rem; font-weight: 900;
+    transition: all 0.2s;
+    &.interactive {
+      cursor: pointer; box-shadow: 0 6px 0 #16a34a;
+      &:hover { transform: translateY(-4px); box-shadow: 0 10px 0 #16a34a; border-color: #22c55e;}
+    }
+  }
+}
+
+.hero-character {
+  position: absolute; bottom: 120px; font-size: 6rem;
+  transition: left 0.8s ease-in-out; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3)); z-index: 100;
+  
+  &.walking { animation: walkBounce 0.4s infinite alternate; }
+  &.error { animation: shakeError 0.4s; }
+}
+
+@keyframes bounceFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes walkBounce { 0% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-30px) scaleX(1); } 100% { transform: translateY(0) scaleX(1); } }
+@keyframes shakeError { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@keyframes chestToTree { 
+  0% { 
+    transform: scale(1) rotateZ(0deg); 
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2)); 
+  } 
+  50% { 
+    transform: scale(1.2) rotateZ(-10deg); 
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3)); 
+  } 
+  100% { 
+    transform: scale(1.15) rotateZ(0deg); 
+    filter: drop-shadow(0 8px 12px rgba(34, 197, 94, 0.4)); 
+  } 
+}
+
+@keyframes chestOpen {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0 white); }
+  50% { transform: scale(1.3) translateY(-15px); filter: drop-shadow(0 0 30px yellow); }
+  100% { transform: scale(1.2) translateY(-5px); filter: drop-shadow(0 0 15px rgba(255,255,255,0.6)); }
+}

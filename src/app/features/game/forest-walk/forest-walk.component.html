@@ -1,0 +1,81 @@
+<div class="forest-layout animate-fade">
+  <header class="h-layer">
+    <button class="btn-back" (click)="goBack()">⬅️ Huir del Bosque</button>
+    <div class="scoreboard">Cofres Mágicos: {{ currentIndex + 1 }}/10</div>
+    <button class="btn-mute" (click)="toggleMute()">{{ isMuted ? '🔇' : '🔊' }}</button>
+  </header>
+
+  <div class="world-viewport">
+    <div class="forest-background" [style.background-position-x.px]="cameraOffset / 2"></div>
+    
+    <div class="camera-container" [style.transform]="'translateX(' + cameraOffset + 'px)'">
+      
+      @for (q of questions; track q; let i = $index) {
+        <div class="stage-section" [style.left.px]="600 + (i * 400)">
+          
+          <div class="equation-floating" [class.active]="i === currentIndex">
+            {{ q.factorA }} x {{ q.factorB }} = ?
+          </div>
+
+          <div class="chest-box">
+             <div class="icon-chest" [class.opened]="i < currentIndex">
+               @if (i < currentIndex) {
+                 {{ getTreeEmoji(i) }}
+               } @else {
+                 <div class="treasure-chest">
+                   <div class="chest-lid"></div>
+                   <div class="chest-body">
+                     <div class="chest-lock">🔒</div>
+                   </div>
+                 </div>
+               }
+             </div>
+             <div class="options-row">
+                @for (opt of q.options; track opt) {
+                  <button class="option-btn" 
+                          [class.interactive]="i === currentIndex"
+                          (click)="i === currentIndex ? openChest(opt) : null">
+                    {{ opt }}
+                  </button>
+                }
+             </div>
+          </div>
+        </div>
+      }
+
+      <div class="hero-character" 
+           [style.left.px]="200 + (-cameraOffset)"
+           [class.walking]="characterState === 'walking'"
+           [class.error]="characterState === 'error'">
+        🦊
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tip Overlay -->
+  @if (showTip && currentTip) {
+    <div class="tip-overlay" (click)="dismissTip()">
+      <div class="tip-card animate-pop" (click)="$event.stopPropagation()">
+        <div class="tip-emoji">{{ currentTip.emoji }}</div>
+        <h2 class="tip-title">{{ currentTip.title }}</h2>
+        <p class="tip-body">{{ currentTip.body }}</p>
+        <button class="tip-btn" (click)="dismissTip()">¡Entendido! 👍</button>
+      </div>
+    </div>
+  }
+
+  <!-- Completion Modal -->
+  @if (showCompletionModal) {
+    <div class="tip-overlay">
+      <div class="tip-card completion-card animate-pop">
+        <div class="tip-emoji">🌲✨</div>
+        <h2 class="tip-title">¡Bosque Purificado!</h2>
+        <p class="tip-body">¡Increíble trabajo! Has completado todas las misiones del bosque. El Océano Profundo se ha abierto para ti. 🌊</p>
+        <button class="tip-btn completion-btn" (click)="navigateAfterCompletion()">¡Siguiente Mundo! 🚀</button>
+      </div>
+    </div>
+  }
+</div>
+
+

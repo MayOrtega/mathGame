@@ -1,0 +1,42 @@
+<div class="layout-centered animate-slide-up">
+  <div class="auth-card animate-pop">
+    <div class="mascot-icon animate-float">🦊</div>
+    <h1 class="title">{{ isRegistering ? '¡Nuevo Héroe!' : '¡Hola!' }}</h1>
+    <p class="subtitle">
+      {{ isRegistering ? 'Regístrate para guardar tus avances' : 'Entra para acceder a tus misiones mágicas' }}
+    </p>
+    
+    <div class="form-group">
+      <input type="text" [(ngModel)]="username" placeholder="Nombre de tu héroe (Usuario)" class="input-friendly">
+      
+      @if(isRegistering) {
+        <input type="email" [(ngModel)]="tutorEmail" placeholder="Correo de papá/mamá (o profesor)" class="input-friendly">
+      }
+      
+      <input type="password" [(ngModel)]="password" placeholder="Tu código secreto (Contraseña)" class="input-friendly">
+    </div>
+
+    @if(errorMessage) {
+      <div class="error-banner animate-pop">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if(successMessage) {
+      <div class="success-banner animate-pop">
+        {{ successMessage }}
+      </div>
+    }
+
+    <button class="btn-primary login-btn" (click)="submit()">
+      <span>{{ isRegistering ? '¡Crear Héroe!' : '¡Comenzar!' }}</span>
+      <span class="btn-icon">🚀</span>
+    </button>
+
+    <div class="toggle-mode-container" style="margin-top: 2rem;">
+      <a href="javascript:void(0)" (click)="toggleMode()" style="color: var(--text-muted); font-size: 1.1rem; text-decoration: none; display: inline-block; transition: color 0.2s; font-weight: 500;">
+        {{ isRegistering ? '¿Ya tienes código? Inicia sesión aquí.' : '¿Aún no eres un héroe? ¡Regístrate aquí!' }}
+      </a>
+    </div>
+  </div>
+</div>

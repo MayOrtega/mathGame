@@ -1,0 +1,24 @@
+<div class="layout-centered animate-slide-up">
+  <div class="navigation-container" style="position: relative;">
+    <button class="logout-btn animate-fade" (click)="logout()">🚪 Salir</button>
+    <h1 class="title">¡Elige tu Aventura!</h1>
+    <p class="subtitle">Supera 10 misiones por mundo para abrir el candado oculto.</p>
+    
+    <div class="worlds-grid">
+      @for (world of worlds; track world.id) {
+        <div class="world-card {{world.colorClass}} animate-pop" 
+             [class.locked]="world.locked"
+             (click)="selectWorld(world.id, world.locked)">
+          
+          <div class="icon">
+            {{world.icon}}
+            @if(world.locked) {
+              <div class="lock-badge">🔒</div>
+            }
+          </div>
+          <h2>{{world.name}}</h2>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="ocean-layout animate-slide-up">
+  <header class="h-layer">
+    <button class="btn-back" (click)="goBack()">⬅️ A la Superficie</button>
+    <div class="scoreboard">Profundidad: {{ currentIndex + 1 }}/10</div>
+    <button class="btn-mute" (click)="toggleMute()">{{ isMuted ? '🔇' : '🔊' }}</button>
+  </header>
+
+  <div class="world-viewport">
+    <div class="ocean-background"></div>
+    
+    <div class="camera-container" [style.transform]="'translateY(' + cameraOffset + 'px)'">
+      
+      @for (q of questions; track q; let i = $index) {
+        <div class="stage-section" [style.top.px]="300 + (i * 350)">
+          
+          <div class="equation-floating" [class.active]="i === currentIndex">
+            {{ q.factorA }} x {{ q.factorB }} = ?
+          </div>
+
+          <div class="bubble-cluster" [class.passed]="i < currentIndex">
+             <div class="sea-creature">
+               {{ oceanAnimals[i] || q.emoji }}
+             </div>
+             <div class="options-row">
+                @for (opt of q.options; track opt) {
+                  <div class="bubble-btn" 
+                       [class.interactive]="i === currentIndex"
+                       (click)="i === currentIndex ? popBubble(opt) : null">
+                    <span class="bubble-text">{{ opt }}</span>
+                  </div>
+                }
+             </div>
+          </div>
+        </div>
+      }
+
+      <div class="hero-character" 
+           [style.top.px]="heroY"
+           [class.swimming]="characterState === 'swimming'"
+           [class.error]="characterState === 'error'">
+        🦊<span class="snorkel">🤿</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tip Overlay -->
+  @if (showTip && currentTip) {
+    <div class="tip-overlay" (click)="dismissTip()">
+      <div class="tip-card animate-pop" (click)="$event.stopPropagation()">
+        <div class="tip-emoji">{{ currentTip.emoji }}</div>
+        <h2 class="tip-title">{{ currentTip.title }}</h2>
+        <p class="tip-body">{{ currentTip.body }}</p>
+        <button class="tip-btn" (click)="dismissTip()">¡Entendido! 👍</button>
+      </div>
+    </div>
+  }
+
+  <!-- Completion Modal -->
+  @if (showCompletionModal) {
+    <div class="tip-overlay">
+      <div class="tip-card completion-card animate-pop">
+        <div class="tip-emoji">🌊🎉</div>
+        <h2 class="tip-title">¡Océano Conquistado!</h2>
+        <p class="tip-body">¡Has conquistado el Océano Profundo! El portal espacial se ha abierto. Prepárate para la Misión Espacial. 🚀</p>
+        <button class="tip-btn completion-btn" (click)="navigateAfterCompletion()">¡Al Espacio! 🌟</button>
+      </div>
+    </div>
+  }
+</div>
+
+

@@ -1,0 +1,129 @@
+.navigation-container {
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.title {
+  color: var(--text-main);
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  margin-bottom: 4rem;
+  font-weight: 500;
+}
+
+.worlds-grid {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.world-card {
+  flex: 1;
+  min-width: 240px;
+  background: white;
+  border: 4px solid transparent;
+  border-radius: 28px;
+  padding: 3rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  /* The cards are hidden initially by the popIn animation via .animate-pop class */
+
+  &.locked {
+    filter: grayscale(80%) opacity(0.6);
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+    &:hover {
+      transform: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      .icon { transform: none; }
+    }
+  }
+
+  .icon {
+    font-size: 5.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .lock-badge {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    font-size: 2.8rem;
+    background: white;
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    color: var(--text-main);
+  }
+
+  &:hover {
+    transform: translateY(-12px);
+    
+    .icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+  }
+
+  &.card-forest {
+    border-color: var(--accent-forest);
+    background-color: color-mix(in srgb, var(--accent-forest) 5%, white);
+    &:hover { box-shadow: 0 18px 40px color-mix(in srgb, var(--accent-forest) 25%, transparent); }
+    h2 { color: color-mix(in srgb, var(--accent-forest) 80%, black); }
+  }
+
+  &.card-ocean {
+    border-color: var(--accent-ocean);
+    background-color: color-mix(in srgb, var(--accent-ocean) 5%, white);
+    &:hover { box-shadow: 0 18px 40px color-mix(in srgb, var(--accent-ocean) 25%, transparent); }
+    h2 { color: color-mix(in srgb, var(--accent-ocean) 80%, black); }
+  }
+
+  &.card-space {
+    border-color: var(--accent-space);
+    background-color: color-mix(in srgb, var(--accent-space) 5%, white);
+    &:hover { box-shadow: 0 18px 40px color-mix(in srgb, var(--accent-space) 25%, transparent); }
+    h2 { color: color-mix(in srgb, var(--accent-space) 80%, black); }
+  }
+}
+
+.logout-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: white;
+  border: 2px solid #edf2f7;
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    border-color: #fca5a5;
+  }
+}
+
+// Staggered animation
+.world-card:nth-child(1) { animation-delay: 0.1s; }
+.world-card:nth-child(2) { animation-delay: 0.2s; }
+.world-card:nth-child(3) { animation-delay: 0.3s; }

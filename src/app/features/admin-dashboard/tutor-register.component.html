@@ -1,0 +1,41 @@
+<div class="layout-centered animate-slide-up">
+  <div class="auth-card animate-pop">
+    <div class="mascot-icon">📚</div>
+    <h1 class="title">¡Hola Tutor!</h1>
+    <p class="subtitle">Regístrate para supervisar a tus estudiantes</p>
+    
+    <div class="form-group">
+      <input type="text" [(ngModel)]="tutorName" placeholder="Tu nombre (ej: María)" class="input-friendly">
+      <input type="email" [(ngModel)]="tutorEmail" placeholder="Tu correo electrónico" class="input-friendly">
+      <input type="password" [(ngModel)]="tutorPassword" placeholder="Tu contraseña (mín 6 caracteres)" class="input-friendly">
+    </div>
+
+    @if(errorMessage) {
+      <div class="error-banner animate-pop">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if(successMessage) {
+      <div class="success-banner animate-pop">
+        {{ successMessage }}
+        @if(invitationCode) {
+          <div class="invitation-code-display">
+            Código: <strong>{{ invitationCode }}</strong>
+          </div>
+        }
+      </div>
+    }
+
+    <button class="btn-primary login-btn" (click)="submit()" [disabled]="isLoading">
+      <span>{{ isLoading ? 'Registrando...' : '¡Registrarse!' }}</span>
+      <span class="btn-icon">✨</span>
+    </button>
+
+    <div class="toggle-mode-container">
+      <a href="javascript:void(0)" (click)="goBack()" class="back-link">
+        Volver al inicio
+      </a>
+    </div>
+  </div>
+</div>

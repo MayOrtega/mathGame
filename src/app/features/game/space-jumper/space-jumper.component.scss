@@ -1,0 +1,157 @@
+.jumper-layout {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.h-layer {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+
+  .btn-back {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .scoreboard {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .btn-mute {
+    background: rgba(255,255,255,0.1); border: none; padding: 10px 15px; border-radius: 12px; cursor: pointer; font-size: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.2s; color: white;
+    &:hover { transform: scale(1.1); }
+    &:active { transform: scale(0.95); }
+  }
+}
+
+.space-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.sky-background {
+  position: absolute;
+  top: -5000px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png');
+}
+
+.camera-container {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stage-level {
+  position: absolute;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.equation-floating {
+  font-size: 4rem;
+  color: white;
+  text-align: center;
+  font-weight: 900;
+  text-shadow: 0 4px 15px rgba(255,255,255,0.4);
+  margin-bottom: 2rem;
+  opacity: 0.2;
+  transition: opacity 0.4s ease;
+
+  &.active {
+    opacity: 1;
+    animation: pulseFloat 2s infinite ease-in-out;
+  }
+}
+
+.platforms-row {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.asteroid-platform {
+  width: 140px;
+  height: 70px;
+  background: var(--primary-soft);
+  border-radius: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 0 var(--primary-vivid), inset 0 2px 10px rgba(255,255,255,0.5);
+  transition: transform 0.2s, background 0.2s;
+  
+  .asteroid-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-vivid);
+  }
+
+  &.interactive {
+    cursor: pointer;
+    background: white;
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 0 var(--primary-vivid), inset 0 2px 10px rgba(255,255,255,0.5);
+    }
+  }
+}
+
+.hero-character {
+  position: absolute;
+  font-size: 4.5rem;
+  transition: bottom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.4s ease-out;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+  z-index: 100;
+
+  &.jumping {
+    animation: heroJump 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  &.falling {
+    animation: heroFail 0.5s ease-in-out;
+  }
+}
+
+@keyframes heroJump {
+  0% { transform: translateX(-50%) scaleY(0.8); }
+  50% { transform: translateX(-50%) scaleY(1.1) translateY(-30px); }
+  100% { transform: translateX(-50%) scaleY(1) translateY(0); }
+}
+
+@keyframes heroFail {
+  0%, 100% { transform: translateX(-50%) rotate(0); }
+  25% { transform: translateX(-50%) rotate(-15deg); }
+  75% { transform: translateX(-50%) rotate(15deg); }
+}
+
+@keyframes pulseFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); text-shadow: 0 10px 25px rgba(255,255,255,0.8); }
+}
